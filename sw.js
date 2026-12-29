@@ -1,5 +1,5 @@
 /* الميسر — service worker: التطبيق يفتح ويعمل بدون إنترنت */
-var VERSION = 'almusar-v2';
+var VERSION = 'almusar-v3';
 var CORE = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './splash-750x1334.png', './splash-1170x2532.png', './splash-1284x2778.png'];
 
 self.addEventListener('install', function (e) {

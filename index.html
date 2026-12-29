@@ -155,6 +155,63 @@ body.zen .jmp{display:none!important}
 .ayah{font-size:32px!important;font-weight:700}body.focus .ayah{font-size:38px!important}
 .notes .w{font-size:21px!important}.notes .w b{font-weight:700}
 body{color:var(--tx)}.big{font-weight:700}
+
+/* ===== طبقة القراءة المريحة ===== */
+body{font-size:19px;line-height:2.05;-webkit-text-size-adjust:100%;text-rendering:optimizeLegibility}
+
+main{max-width:640px;padding:12px 16px 40px}
+
+/* الشريط العلوي: ثابت، خفيف، سطر واحد */
+header{position:sticky;top:0;z-index:20;display:flex!important;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px!important;min-height:52px;background:var(--bg)!important;border:0!important;border-bottom:1px solid var(--bd)!important;border-radius:0!important;box-shadow:0 2px 10px rgba(0,0,0,.05)!important}
+header h1{font-size:17px!important;font-weight:700;margin:0!important;flex:1 1 auto;min-width:0;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0}
+header small,header .orn{display:none!important}
+.hb{display:flex!important;gap:6px;flex-wrap:nowrap;flex:0 0 auto;margin:0!important;padding:0!important}
+.hb .btn{min-height:38px!important;padding:0 11px!important;font-size:15px!important;line-height:1;border:1px solid var(--bd)!important;border-radius:10px!important;background:var(--card)!important;color:var(--ac)!important;margin:0!important;box-shadow:none!important}
+.hb .btn:active{background:var(--ac2)!important}
+
+/* التبويبات تلتصق تحت الشريط */
+.tabs{position:sticky;top:calc(52px + env(safe-area-inset-top,0px));z-index:15;background:var(--bg);gap:6px;margin:8px 0 12px;padding:6px 0!important;box-shadow:0 6px 12px -8px rgba(0,0,0,.35)}
+.tabs .chip{min-height:46px;font-size:18px!important;letter-spacing:0;background:var(--card)!important;border:1px solid var(--bd)!important;border-radius:10px!important}
+.tabs .chip.on{background:var(--ac)!important;color:var(--onac,var(--bg))!important;border-color:var(--ac)!important;box-shadow:none!important}
+
+/* الشرائح والأزرار: مساحة لمس مريحة */
+.chip,.btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:8px 14px;font-size:18px}
+.chips{gap:10px}
+.chips#sur{max-height:170px;overflow-y:auto;padding:2px 2px 8px;scrollbar-width:thin}
+
+/* شريط التقدّم: رفيع وهادي */
+.bar{height:5px;border-radius:999px;margin:10px 0 8px!important;background:var(--bd)}
+.bar i{border-radius:999px}
+
+/* عنوان السورة + رقم الآية */
+.meta{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 0 10px;font-size:16px}
+.mtitle{font-size:19px;font-weight:700;color:var(--ac)}
+.msub{color:var(--mu);font-size:16px}
+
+/* الآية: مساحة تنفّس وخط كبير واضح */
+.ayah{font-size:34px!important;line-height:2.25!important;padding:18px 8px!important;margin:2px 0 4px;letter-spacing:0;word-spacing:.06em}
+body.focus .ayah{font-size:38px!important;line-height:2.3!important}
+
+/* الألفاظ المشروحة */
+.notes .w,.w{font-size:22px!important;line-height:2.05;padding:14px 2px;border-top:1px solid var(--bd);display:block}
+.w:first-child{border-top:0}
+.w .st{display:inline-block;vertical-align:middle;margin-left:6px}
+.w b{display:inline-block;color:var(--ac)!important;font-weight:700;margin-left:2px;font-size:23px}
+.w .wm{display:block;color:var(--tx);font-size:21px;line-height:2}
+.w b::before{content:'﴿';color:var(--mu);font-weight:400}
+.w b::after{content:'﴾';color:var(--mu);font-weight:400}
+
+/* روابط صغيرة بمقاس لمس معقول */
+.lnk{min-height:40px;display:inline-flex;align-items:center;padding:4px 8px;font-size:16px}
+.st{font-size:20px;padding:4px 8px;min-width:40px;min-height:40px}
+.fbar b{font-size:18px}
+
+/* نص ثانوي أهدأ */
+.mu{font-size:16px!important;line-height:1.9}
+
+@media(min-width:700px){main{max-width:660px}}
+
+::selection{background:var(--ac2);color:var(--tx)}
 </style>
 <script>/* JSZip v3.10.1 - مضمّن ليعمل التصدير بدون إنترنت */
 /*!
@@ -193,8 +250,8 @@ function shuf(x){x=x.slice();for(var i=x.length-1;i>0;i--){var j=Math.floor(Math
 function chips(){$("sur").innerHTML=D.map(function(d,i){return (!fq||d.n.indexOf(fq)>-1)?'<button class="chip'+(i==s?' on':'')+'" data-s="'+i+'">'+ar(i+1)+'. '+d.n+'</button>':''}).join("");
 $("t1").className="chip"+(mode==1?" on":"");$("t2").className="chip"+(mode==2?" on":"");$("t3").className="chip"+(mode==3?" on":"");$("t4").className="chip"+(mode==4?" on":"")}
 function tafsir(){var d=D[s],v=d.v[a];
-var h='<div class="card"><div class="mu">سورة '+d.n+' – الآية '+ar(a+1)+'من '+ar(d.v.length)+'</div><div class="ayah">'+v[0]+' ﴿'+ar(a+1)+'﴾</div></div><div class="card">';
-h+=v[1].length?v[1].map(function(w){return '<div class="w">('+ar(a+1)+') ﴿<b>'+w[0]+'</b>﴾: '+w[1]+'</div>'}).join(""):'<div class="mu">لا شرح لألفاظ هذه الآية في الميسر.</div>';
+var h='<div class="card"><div class="meta"><span class="mtitle">سورة '+d.n+'</span><span class="msub">الآية '+ar(a+1)+' من '+ar(d.v.length)+'</span></div><div class="ayah">'+v[0]+' ﴿'+ar(a+1)+'﴾</div></div><div class="card">';
+h+=v[1].length?v[1].map(function(w){return '<div class="w"><b>'+w[0]+'</b><span class="wm">'+w[1]+'</span></div>'}).join(""):'<div class="mu">لا شرح لألفاظ هذه الآية في الميسر.</div>';
 h+='</div><div class="nav"><button class="btn" data-p="1"'+(a>=d.v.length-1?' disabled':'')+'>تالية ›</button><button class="btn" data-p="-1"'+(a<=0?' disabled':'')+'>‹ سابقة</button></div>';
 h+='<div class="chips all" style="margin-top:10px">'+d.v.map(function(_,i){return '<button class="chip'+(i==a?' on':'')+'" data-a="'+i+'">'+ar(i+1)+'</button>'}).join("")+'</div>';
 $("v").innerHTML=h}
@@ -296,8 +353,8 @@ el.innerHTML='<div class="rg"><span class="mu">نطاق الآيات:</span><lab
 $('rfrom').onchange=function(){ra=+this.value;if(rb<ra)rb=ra;rcg()};$('rto').onchange=function(){rb=+this.value;if(ra>rb)ra=rb;rcg()};$('rall').onclick=function(){ra=1;rb=n;rcg()}}
 function rcg(){rangeUI();a=ra-1;hq=null;ex=null;pi=0;if(mode==1)tafsir();else if(mode==2)startEx();else if(mode==3)hifz();else sheet()}
 function tafsir(){var d=D[s],lo=ra-1,hi=rb-1;if(a<lo)a=lo;if(a>hi)a=hi;var v=d.v[a];
-var h='<div class="card"><div class="mu">سورة '+d.n+' – الآية '+ar(a+1)+' من '+ar(d.v.length)+(lo>0||hi<d.v.length-1?' (النطاق '+ar(ra)+'–'+ar(rb)+')':'')+'</div><div class="ayah">'+v[0]+' ﴿'+ar(a+1)+'﴾</div></div><div class="card">';
-h+=v[1].length?v[1].map(function(w){return '<div class="w">('+ar(a+1)+') ﴿<b>'+w[0]+'</b>﴾: '+w[1]+'</div>'}).join(''):'<div class="mu">لا شرح لألفاظ هذه الآية في الميسر.</div>';
+var h='<div class="card"><div class="meta"><span class="mtitle">سورة '+d.n+'</span><span class="msub">الآية '+ar(a+1)+' من '+ar(d.v.length)+(lo>0||hi<d.v.length-1?' · '+ar(ra)+'–'+ar(rb):'')+'</span></div><div class="ayah">'+v[0]+' ﴿'+ar(a+1)+'﴾</div></div><div class="card">';
+h+=v[1].length?v[1].map(function(w){return '<div class="w"><b>'+w[0]+'</b><span class="wm">'+w[1]+'</span></div>'}).join(''):'<div class="mu">لا شرح لألفاظ هذه الآية في الميسر.</div>';
 h+='</div><div class="nav"><button class="btn" data-p="1"'+(a>=hi?' disabled':'')+'>تالية ›</button><button class="btn" data-p="-1"'+(a<=lo?' disabled':'')+'>‹ سابقة</button></div><div class="chips all" style="margin-top:10px">';
 for(var i=lo;i<=hi;i++)h+='<button class="chip'+(i==a?' on':'')+'" data-a="'+i+'">'+ar(i+1)+'</button>';
 $('v').innerHTML=h+'</div>'}
@@ -364,7 +421,7 @@ function mk(si,ai){var n=D[si].v.length,t=ST.done[si]||new Array(n+1).join('0');
 function restore(){var L=ST.last;if(L&&D[L.s]){s=L.s;ra=Math.max(1,L.ra||1);rb=Math.min(D[s].v.length,L.rb||D[s].v.length);a=Math.min(Math.max(L.a||0,ra-1),rb-1);if(s>0||a>0)toast('عدنا بك إلى سورة '+D[s].n+'، الآية '+ar(a+1))}}
 function tafsir(){var d=D[s],lo=ra-1,hi=rb-1;if(a<lo)a=lo;if(a>hi)a=hi;var v=d.v[a];var nw=mk(s,a);ST.last={s:s,a:a,ra:ra,rb:rb};sv();if(nw){ST.ec=(ST.ec||0)+1;var dn=(ST.done[s].match(/1/g)||[]).length;if(dn==d.v.length)enc('أتممتَ سورة '+d.n+'، ما شاء الله',true);else if(ST.ec%4==0)enc()}
 var c=rec?' hid':'',h=(rec?'<div class="fbar"><b>التسميع – سورة '+d.n+'</b><button class="btn" data-rc="1">إنهاء التسميع</button></div>':'<div class="tl"><button class="btn" data-rc="1">بدء التسميع (تركيز كامل)</button></div>')+'<div class="card"><div class="mu">سورة '+d.n+' – الآية '+ar(a+1)+' من '+ar(d.v.length)+(lo>0||hi<d.v.length-1?' (النطاق '+ar(ra)+'–'+ar(rb)+')':'')+'</div><div class="ayah'+c+'" data-rv="1">'+v[0]+' ﴿'+ar(a+1)+'﴾</div></div><div class="card">';
-h+=v[1].length?v[1].map(function(w,j){var k=kk(s,a,j);return '<div class="w"><button class="st" data-fv="'+k+'">'+(ST.fav[k]?'★':'☆')+'</button> ('+ar(a+1)+') ﴿<b>'+w[0]+'</b>﴾: <span class="'+c.trim()+'" data-rv="1">'+w[1]+'</span></div>'}).join(''):'<div class="mu">لا شرح لألفاظ هذه الآية في الميسر.</div>';
+h+=v[1].length?v[1].map(function(w,j){var k=kk(s,a,j);return '<div class="w"><button class="st" data-fv="'+k+'">'+(ST.fav[k]?'★':'☆')+'</button><b>'+w[0]+'</b><span class="wm '+c.trim()+'" data-rv="1">'+w[1]+'</span></div>'}).join(''):'<div class="mu">لا شرح لألفاظ هذه الآية في الميسر.</div>';
 h+='</div><div class="nav"><button class="btn" data-p="1"'+(a>=hi?' disabled':'')+'>تالية ›</button><button class="btn" data-p="-1"'+(a<=lo?' disabled':'')+'>‹ سابقة</button></div>'+(rec?'<button class="btn pri" style="width:100%;margin-top:8px" data-ra="1">اكشف الكل</button>':'')+'<div class="chips all" style="margin-top:10px">';
 for(var i=lo;i<=hi;i++)h+='<button class="chip'+(i==a?' on':'')+'" data-a="'+i+'">'+ar(i+1)+'</button>';
 $('v').innerHTML=h+'</div>';document.body.classList.toggle('focus',rec);if(rec)window.scrollTo(0,0)}
@@ -424,7 +481,7 @@ el.innerHTML='<details class="rgd"><summary>'+(ra==1&&rb==n?'كل آيات ال�
 $('rfrom').onchange=function(){ra=+this.value;if(rb<ra)rb=ra;rcg()};$('rto').onchange=function(){rb=+this.value;if(ra>rb)ra=rb;rcg()};$('rall').onclick=function(){ra=1;rb=n;rcg()}}
 function tafsir(){var d=D[s],lo=ra-1,hi=rb-1;if(a<lo)a=lo;if(a>hi)a=hi;var v=d.v[a];var nw=mk(s,a);ST.last={s:s,a:a,ra:ra,rb:rb};sv();if(nw){ST.ec=(ST.ec||0)+1;var dn=(ST.done[s].match(/1/g)||[]).length;if(dn==d.v.length)enc('أتممتَ سورة '+d.n+'، ما شاء الله',true);else if(ST.ec%4==0)enc()}
 var c=rec?' hid':'',h=(rec?'<div class="fbar"><b>التسميع – سورة '+d.n+'</b><button class="btn" data-rc="1">إنهاء التسميع</button></div>':'<div class="meta"><span>سورة '+d.n+' · الآية '+ar(a+1)+' من '+ar(d.v.length)+'</span><button class="lnk" data-rc="1">تسميع</button></div>')+'<div class="ayah'+c+'" data-rv="1">'+v[0]+' ﴿'+ar(a+1)+'﴾</div><div class="notes">';
-h+=v[1].length?v[1].map(function(w,j){var k=kk(s,a,j);return '<div class="w"><button class="st'+(ST.fav[k]?' on':'')+'" data-fv="'+k+'">'+(ST.fav[k]?'★':'☆')+'</button> ﴿<b>'+w[0]+'</b>﴾: <span class="'+c.trim()+'" data-rv="1">'+w[1]+'</span></div>'}).join(''):'<div class="mu">لا شرح لألفاظ هذه الآية في الميسر.</div>';
+h+=v[1].length?v[1].map(function(w,j){var k=kk(s,a,j);return '<div class="w"><button class="st'+(ST.fav[k]?' on':'')+'" data-fv="'+k+'">'+(ST.fav[k]?'★':'☆')+'</button><b>'+w[0]+'</b><span class="wm '+c.trim()+'" data-rv="1">'+w[1]+'</span></div>'}).join(''):'<div class="mu">لا شرح لألفاظ هذه الآية في الميسر.</div>';
 h+='</div><div class="nav"><button class="btn" data-p="1"'+(a>=hi?' disabled':'')+'>تالية ›</button><button class="btn" data-p="-1"'+(a<=lo?' disabled':'')+'>‹ سابقة</button></div>'+(rec?'<button class="btn pri" style="width:100%;margin-top:8px" data-ra="1">اكشف الكل</button>':'')+'<details class="jmp"><summary>الانتقال إلى آية</summary><div class="chips all" style="margin-top:6px">';
 for(var i=lo;i<=hi;i++)h+='<button class="chip'+(i==a?' on':'')+'" data-a="'+i+'">'+ar(i+1)+'</button>';
 $('v').innerHTML=h+'</div></details>';document.body.classList.toggle('focus',rec);if(rec)window.scrollTo(0,0)}
