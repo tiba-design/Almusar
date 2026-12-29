@@ -1,0 +1,38 @@
+{
+  "name": "الميسر في غريب القرآن الكريم",
+  "short_name": "الميسر",
+  "description": "الميسر في غريب القرآن الكريم — تصفّح الآيات، معاني الألفاظ، التسميع، وتثبيت الحفظ.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui",
+    "browser"
+  ],
+  "orientation": "portrait-primary",
+  "background_color": "#faf6ec",
+  "theme_color": "#0c4331",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
